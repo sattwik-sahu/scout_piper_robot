@@ -1,10 +1,11 @@
 [workspace]
 name = "jazzy_ws"
-channels = ["https://prefix.dev/robostack-jazzy", "https://prefix.dev/conda-forge"]
-requires-pixi = ">=0.68.0"
-platforms = [
-    { platform = "linux-64", glibc = "2.35", cuda = "13.0" },
+channels = [
+    "https://prefix.dev/robostack-jazzy",
+    "https://prefix.dev/conda-forge",
 ]
+requires-pixi = ">=0.68.0"
+platforms = [{ platform = "linux-64", glibc = "2.35", cuda = "13.0" }]
 
 [dependencies]
 # Base ROS dependencies
@@ -77,8 +78,9 @@ torch = { version = "*", index = "https://download.pytorch.org/whl/cu128" }
 build = { cmd = "colcon build --symlink-install --packages-up-to scout_mini_piper_description scout_mini_piper_moveit scout_mini_piper_navigation", description = "Build the robot packages (description, MoveIt, Nav2) with symlink install" }
 build-all = { cmd = "colcon build --merge-install --cmake-args -DBUILD_TESTING=OFF -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPython_FIND_VIRTUALENV=ONLY -DPython3_FIND_VIRTUALENV=ONLY", description = "Build every package in the workspace" }
 test = { cmd = "colcon test --packages-select scout_description scout_mini_piper_description scout_mini_piper_moveit scout_mini_piper_navigation --event-handlers console_direct+", description = "Run tests for the robot packages" }
-clean = {cmd = "rm -rf build install log", description = "Clean build artifacts (build, install, log directories)"}
+clean = { cmd = "rm -rf build install log", description = "Clean build artifacts (build, install, log directories)" }
 zenoh = "ros2 run rmw_zenoh_cpp rmw_zenohd"
+foxglove = { cmd = "ros2 launch foxglove_bridge foxglove_bridge_launch.xml", description = "Starts the Foxglove ROS2 bridge" }
 
 # Isaacsim (expects a local install at $isaac_sim_package_path, e.g. ~/isaacsim
 # symlinked to /mnt/<hdd>/isaacsim; installed separately, not via pixi)
@@ -101,7 +103,7 @@ bringup = "bash scripts/isaac_ros_env.sh ros2 launch isaacsim_bringup run_isaacs
 
 # Scripts to source on environment activation, found after first colcon build.
 [activation.env]
-ROS_DOMAIN_ID="0"
+ROS_DOMAIN_ID = "0"
 ROS_DISTRO = "jazzy"
 KMP_DUPLICATE_LIB_OK = "TRUE"
 
